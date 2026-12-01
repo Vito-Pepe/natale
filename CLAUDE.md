@@ -23,15 +23,17 @@ https://raw.githubusercontent.com/Vito-Pepe/sillabe/main/INFRASTRUTTURA-PI.md
 
 ## Cos'è
 
-«Decoriamo l'albero di Natale»: attività di CAA (comunicazione con i simboli) con i pittogrammi ARASAAC. Si compone una frase toccando i simboli (IO/TU, METTERE/TOGLIERE, una cosa, un colore, DIVERTENTE) e la stanza disegnata cambia. Dettagli nel `README.md`.
+«Decoriamo l'albero di Natale»: attività di CAA (comunicazione con i simboli) con i pittogrammi ARASAAC. Si compone una frase toccando i simboli (IO/TU, METTERE/TOGLIERE, una delle 10 cose, un colore, DIVERTENTE) e la stanza disegnata cambia. Dall'ingranaggio in alto si scelgono i simboli della partita. Dettagli nel `README.md`.
 
 - **Solo tailnet**: porta `127.0.0.1:8097` sul Pi, niente LAN; indirizzo `https://natale.<tailnet>.ts.net` dal dispositivo `natale` di `ingressi-https`.
 - Pagina statica (`app/`) servita da nginx in un container in **sola lettura, senza root** (utente `nginx`, porta interna 8080, scrive solo in `/tmp`). Niente dati sul Pi, niente cookie.
 - **Funziona senza rete** con un service worker (`app/sw.js`): salva tutti i file all'installazione e poi prova prima la rete. **Se aggiungi, togli o rinomini un file di `app/`, aggiorna l'elenco `FILE` (o `PITTOGRAMMI`) in `sw.js`**, altrimenti offline manca. Il service worker funziona solo in https (o su `localhost`).
+- **Simboli della partita**: il pannello delle impostazioni (`<dialog>`) spegne e accende i simboli della griglia; IO e METTERE ci sono sempre. Si salvano i simboli **spenti** nel `localStorage` del dispositivo (chiave `natale-simboli-spenti`), così una parola nuova parte accesa. Con più di 16 simboli accesi la griglia passa a 5 colonne (non sotto i 600 px).
 - **Frase corretta**: verbi coniugati con IO/TU, articoli e colori accordati con la cosa (dati in testa a `app/natale.js`). Una parola nuova va descritta lì con le sue forme.
 - **CSP rigida** (in `nginx.conf`): niente script o stili in linea, niente risorse esterne. Il DOM si fa con `createElement`/`textContent`; i colori della scena passano dalle variabili CSS `--c` (colore scelto) e `--d` (colore di partenza).
 - File statici con nomi propri (`natale.css`, `natale.js`): altre app sul Pi tengono in cache `style.css` e `app.js`.
-- **Pittogrammi ARASAAC** in `app/pittogrammi/` (scaricati una volta da `static.arasaac.org`, 300 px): licenza CC BY-NC-SA, uso non commerciale, il credito in fondo alla pagina va lasciato.
+- **Pittogrammi ARASAAC** in `app/pittogrammi/` (scaricati una volta da `static.arasaac.org`, 300 px): licenza CC BY-NC-SA, uso non commerciale, il credito in fondo alla pagina va lasciato. `stella.png` è il 4644 (solo contorno) riempito di giallo con ImageMagick: ARASAAC non ha una stella piena.
+- Una cosa nuova vuole: la voce in `PAROLE` (`natale.js`), il disegno nella stanza (`<g id="s-<id>" class="oggetto">` in `index.html`, parti colorabili con la classe `tinta`), il pittogramma e la riga in `sw.js`; se sta sull'albero, anche in `SULL_ALBERO`.
 - La pagina deve funzionare a 375 px (telefono), su iPad (verticale e orizzontale) e su PC.
 
 ## Prove

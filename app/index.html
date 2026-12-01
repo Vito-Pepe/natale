@@ -17,7 +17,13 @@
 </head>
 <body>
 <main class="pagina">
-  <h1 class="titolo">Decoriamo l'albero di Natale</h1>
+  <header class="testata">
+    <span aria-hidden="true"></span>
+    <h1 class="titolo">Decoriamo l'albero di Natale</h1>
+    <button type="button" class="apri-impostazioni" id="apri-impostazioni" aria-label="Impostazioni: scegli i simboli della partita" title="Impostazioni">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 4L14.05 1.7L16.02 2.3L16.44 5.35L17.66 6.34L20.73 6.17L21.7 7.98L19.85 10.44L20 12L22.3 14.05L21.7 16.02L18.65 16.44L17.66 17.66L17.83 20.73L16.02 21.7L13.56 19.85L12 20L9.95 22.3L7.98 21.7L7.56 18.65L6.34 17.66L3.27 17.83L2.3 16.02L4.15 13.56L4 12L1.7 9.95L2.3 7.98L5.35 7.56L6.34 6.34L6.17 3.27L7.98 2.3L10.44 4.15ZM12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8Z"/></svg>
+    </button>
+  </header>
 
   <section class="frase" aria-label="La frase">
     <div class="striscia">
@@ -155,6 +161,12 @@
           <g class="lampadina l3"><circle class="tinta alone" cx="239.2" cy="140.9" r="5.5"/><rect class="attacco" x="237.6" y="137.2" width="3.2" height="2.6"/><ellipse class="tinta" cx="239.2" cy="141.9" rx="2.6" ry="3.4"/></g>
         </g>
 
+        <!-- Stella in cima all'albero -->
+        <g id="s-stella" class="oggetto sull-albero">
+          <circle class="tinta alone-stella" cx="196" cy="21" r="16"/>
+          <path class="tinta punta" d="M196 8.5L199.1 16.8L207.9 17.1L200.9 22.6L203.3 31.1L196 26.2L188.7 31.1L191.1 22.6L184.1 17.1L192.9 16.8Z"/>
+        </g>
+
         <!-- Regali sotto l'albero -->
         <g id="s-regali" class="oggetto">
           <g class="regalo r1">
@@ -177,6 +189,15 @@
             <rect class="ombra-coperchio" x="174" y="179" width="28" height="6" rx="2"/>
             <rect class="nastro" x="185" y="179" width="6" height="22"/>
             <path class="fiocco" d="M188 179q-8-8-9-1q1 3 9 1q8 2 9-1q-1-7-9 1z"/>
+          </g>
+        </g>
+
+        <!-- Lettera per Babbo Natale, ai piedi dell'albero -->
+        <g id="s-lettera" class="oggetto">
+          <g transform="rotate(-8 153 201)">
+            <rect class="tinta busta" x="140" y="193" width="26" height="16" rx="1.5"/>
+            <path class="piega" d="M140.6 193.6L153 202.4L165.4 193.6"/>
+            <path class="sigillo" d="M153 205.2l-2.9-2.7a1.7 1.7 0 0 1 2.9-2.1a1.7 1.7 0 0 1 2.9 2.1z"/>
           </g>
         </g>
 
@@ -259,7 +280,7 @@
     <section class="griglia" id="griglia" aria-label="I simboli"></section>
   </div>
 
-  <p class="aiuto">Tocca <b>IO</b> o <b>TU</b>, poi <b>METTERE</b> o <b>TOGLIERE</b>, poi una cosa; poi un colore per cambiarla. <b>PARLA</b> legge la frase (la voce dipende dal dispositivo).</p>
+  <p class="aiuto">Tocca <b>IO</b> o <b>TU</b>, poi <b>METTERE</b> o <b>TOGLIERE</b>, poi una cosa; poi un colore per cambiarla. <b>PARLA</b> legge la frase (la voce dipende dal dispositivo). Con l'ingranaggio in alto scegli i simboli della partita.</p>
 
   <div class="fondo">
     <button type="button" class="ricomincia" id="ricomincia">Ricomincia con l'albero spoglio</button>
@@ -267,5 +288,33 @@
     <p class="crediti">Pittogrammi: Sergio Palao. Origine: ARASAAC (<a href="https://arasaac.org" rel="noopener noreferrer" target="_blank">https://arasaac.org</a>). Licenza: CC (BY-NC-SA). Proprietà: Governo di Aragona (Spagna).</p>
   </div>
 </main>
+
+<dialog class="pannello" id="impostazioni" aria-labelledby="titolo-impostazioni">
+  <div class="pannello-dentro">
+    <h2 id="titolo-impostazioni">Simboli della partita</h2>
+    <p class="spiega">Scegli i simboli da usare in questa partita: quelli spenti non compaiono nella griglia. IO e METTERE ci sono sempre. La scelta resta salvata su questo dispositivo.</p>
+
+    <fieldset class="gruppo">
+      <legend>Cose da mettere nella stanza</legend>
+      <div class="scelte" id="scelte-cose"></div>
+      <div class="riga-pulsanti">
+        <button type="button" class="piccolo" id="cose-tutte">Tutte</button>
+        <button type="button" class="piccolo" id="cose-nessuna">Nessuna</button>
+      </div>
+      <p class="avviso" id="avviso-cose" hidden>Scegli almeno una cosa: senza cose la stanza non cambia.</p>
+    </fieldset>
+
+    <fieldset class="gruppo">
+      <legend>Altri simboli</legend>
+      <div class="scelte" id="scelte-altri"></div>
+      <div class="riga-pulsanti">
+        <button type="button" class="piccolo" id="altri-tutti">Tutti</button>
+        <button type="button" class="piccolo" id="altri-nessuno">Nessuno</button>
+      </div>
+    </fieldset>
+
+    <button type="button" class="fatto" id="chiudi-impostazioni">Fatto</button>
+  </div>
+</dialog>
 </body>
 </html>
