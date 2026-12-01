@@ -45,6 +45,31 @@ body {
   gap: 10px;
 }
 
+[hidden] { display: none !important; }
+
+.testata {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.apri-impostazioni {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--carta);
+  border: 2px solid var(--tenue);
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.apri-impostazioni svg { width: 24px; height: 24px; fill: var(--tenue); }
+.apri-impostazioni:active { background: var(--comando-premuto); }
+
 .titolo {
   margin: 0;
   text-align: center;
@@ -207,9 +232,15 @@ button:focus-visible {
 }
 
 .griglia {
+  --colonne: 4;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--colonne), minmax(0, 1fr));
   gap: 8px;
+}
+
+/* Più di 16 simboli: 5 colonne, ma non sul telefono (le etichette non ci starebbero) */
+@media (min-width: 600px) {
+  .griglia.larga { --colonne: 5; }
 }
 
 .cella {
@@ -301,6 +332,152 @@ button:focus-visible {
 
 .ricomincia:active { background: var(--comando-premuto); }
 
+/* ---- Pannello delle impostazioni ---- */
+
+.pannello {
+  width: min(680px, calc(100% - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  background: var(--sfondo);
+  color: var(--testo);
+  border: 3px solid var(--contorno);
+  border-radius: 18px;
+}
+
+.pannello::backdrop { background: rgba(30, 20, 20, 0.45); }
+
+.pannello-dentro {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pannello h2 {
+  margin: 0;
+  color: var(--rosso-natale);
+  font-size: 1.3rem;
+}
+
+.spiega { margin: 0; font-size: 0.9rem; }
+
+.gruppo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.gruppo legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.scelte {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+}
+
+.scelta-simbolo {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* La casella vera resta (per la tastiera e i lettori di schermo) ma non si vede */
+.scelta-simbolo input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.riquadro {
+  position: relative;
+  padding: 6px 4px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: var(--carta);
+  border: 3px solid var(--contorno);
+  border-radius: 12px;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.riquadro img { width: 54px; height: 54px; object-fit: contain; }
+.riquadro .nome { font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+
+.scelta-simbolo.persone .riquadro { border-color: var(--persone-bordo); }
+.scelta-simbolo.azioni .riquadro { border-color: var(--azioni-bordo); }
+.scelta-simbolo.cose .riquadro { border-color: var(--cose-bordo); }
+.scelta-simbolo.descrittori .riquadro { border-color: var(--descrittori-bordo); }
+
+.scelta-simbolo input:checked + .riquadro::after {
+  content: "✓";
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  color: #2e7d32;
+  font-weight: 900;
+}
+
+.scelta-simbolo input:not(:checked) + .riquadro {
+  opacity: 0.4;
+  filter: grayscale(1);
+  border-style: dashed;
+}
+
+.scelta-simbolo input:focus-visible + .riquadro {
+  outline: 3px solid #1565c0;
+  outline-offset: 2px;
+}
+
+.riga-pulsanti {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.piccolo {
+  padding: 6px 14px;
+  background: var(--carta);
+  border: 2px solid var(--tenue);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.piccolo:active { background: var(--comando-premuto); }
+
+.avviso {
+  margin: 8px 0 0;
+  color: var(--rosso-natale);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.fatto {
+  align-self: center;
+  padding: 10px 34px;
+  background: #2e7d32;
+  color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.fatto:active { background: #1b5e20; }
+
 /* Telefono: tessere e comandi più piccoli, comandi uno sopra l'altro */
 @media (max-width: 520px) {
   .striscia { padding: 6px; gap: 6px; min-height: 0; }
@@ -382,6 +559,18 @@ button:focus-visible {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }
 }
+
+.punta { --d: #ffd21f; stroke: rgba(120, 80, 0, 0.55); stroke-width: 0.9; stroke-linejoin: round; }
+.alone-stella { --d: #ffd21f; opacity: 0.28; animation: brilla 2.2s ease-in-out infinite; }
+
+@keyframes brilla {
+  0%, 100% { opacity: 0.18; }
+  50% { opacity: 0.4; }
+}
+
+.busta { --d: #fffaf0; stroke: rgba(0, 0, 0, 0.4); stroke-width: 0.8; }
+.piega { fill: none; stroke: rgba(0, 0, 0, 0.4); stroke-width: 0.8; stroke-linejoin: round; }
+.sigillo { fill: #c62828; stroke: #ffffff; stroke-width: 0.6; }
 
 .r1 { --d: #e53935; }
 .r2 { --d: #1e88e5; }
@@ -476,6 +665,6 @@ button:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .neve, .fuoco, .lampadina { animation: none !important; }
+  .neve, .fuoco, .lampadina, .alone-stella { animation: none !important; }
   #s-festa.attiva .stellina { animation: none !important; opacity: 1; }
 }

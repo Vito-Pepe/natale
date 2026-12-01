@@ -8,11 +8,11 @@
 // Se aggiungi, togli o rinomini un file dell'app, aggiorna l'elenco FILE qui sotto: il browser
 // vede che sw.js è cambiato e rifà la copia.
 
-const CACHE = "natale-v1";
+const CACHE = "natale-v2";
 
 const PITTOGRAMMI = [
   "io", "tu", "mettere", "togliere",
-  "albero", "calza", "regali", "palline", "festoni", "elfi", "slitta", "luci",
+  "albero", "stella", "palline", "festoni", "luci", "calza", "regali", "lettera", "elfi", "slitta",
   "rosso", "verde", "giallo", "divertente",
 ];
 
