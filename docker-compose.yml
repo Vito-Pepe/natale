@@ -1,0 +1,27 @@
+# Decoriamo l'albero di Natale (CAA con i pittogrammi ARASAAC): pagina statica servita da nginx.
+# Solo tailnet: la porta è aperta solo sul Pi (127.0.0.1), niente LAN. L'indirizzo
+# https://natale.<tailnet>.ts.net lo dà la repo ingressi-https (dispositivo "natale").
+
+services:
+  natale:
+    build: .
+    ports:
+      - "127.0.0.1:8097:8080"
+    # Container in sola lettura, senza root (utente nginx, nel Dockerfile) e senza privilegi:
+    # nginx scrive solo in /tmp
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 50
+    # Se nginx non risponde per 3 controlli di fila, Docker segna il container "unhealthy"
+    # e il guardiano del Pi (repo guardiano) lo riavvia
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decoriamo l'albero</title>
+<meta name="description" content="Decoriamo l'albero di Natale con i simboli della CAA">
+<meta name="theme-color" content="#c62828">
+<link rel="manifest" href="natale.webmanifest">
+<link rel="icon" type="image/png" href="icone/icona-192.png">
+<link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Albero">
+<link rel="stylesheet" href="natale.css">
+<script src="natale.js" defer></script>
+</head>
+<body>
+<main class="pagina">
+  <h1 class="titolo">Decoriamo l'albero di Natale</h1>
+
+  <section class="frase" aria-label="La frase">
+    <div class="striscia">
+      <ol class="parole" id="parole"></ol>
+      <div class="comandi">
+        <button type="button" class="comando" id="parla">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icona-pieno" d="M4 9h4l5-4v14l-5-4H4z"/><path class="icona-linea" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          <span>PARLA</span>
+        </button>
+        <button type="button" class="comando" id="cancella">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icona-linea" d="M9 5h11v14H9l-6-7z"/><path class="icona-croce" d="M12 9l5 6M17 9l-5 6"/></svg>
+          <span>CANCELLA</span>
+        </button>
+      </div>
+    </div>
+    <p class="scritta" id="scritta" aria-live="polite"></p>
+  </section>
+
+  <div class="gioco">
+    <figure class="scena">
+      <svg id="stanza" viewBox="0 0 400 250" role="img" aria-label="La stanza con l'albero">
+        <defs>
+          <pattern id="carta-da-parati" width="20" height="10" patternUnits="userSpaceOnUse">
+            <rect class="muro-riga" width="10" height="10"/>
+          </pattern>
+          <pattern id="mattoni" width="20" height="10" patternUnits="userSpaceOnUse">
+            <path class="mattone-linea" d="M0 0.5H20M0 5.5H20M5 0.5V5.5M15 5.5V10"/>
+          </pattern>
+          <clipPath id="vetro">
+            <rect x="56" y="30" width="56" height="66"/>
+          </clipPath>
+        </defs>
+
+        <!-- La stanza -->
+        <rect class="muro" width="400" height="160"/>
+        <rect fill="url(#carta-da-parati)" width="400" height="154"/>
+        <rect class="zoccolo" y="154" width="400" height="7"/>
+        <rect class="pavimento" y="160" width="400" height="90"/>
+        <path class="assi" d="M0 182H400M0 208H400M0 234H400M60 160V182M180 160V182M310 160V182M20 182V208M130 182V208M250 182V208M370 182V208M90 208V234M210 208V234M330 208V234M40 234V250M160 234V250M290 234V250"/>
+
+        <!-- Finestra con la neve -->
+        <rect class="bastone" x="36" y="20" width="96" height="5" rx="2"/>
+        <rect class="vetro" x="56" y="30" width="56" height="66"/>
+        <g clip-path="url(#vetro)">
+          <g class="neve">
+            <circle cx="62" cy="34" r="1.6"/><circle cx="76" cy="44" r="1.2"/><circle cx="92" cy="36" r="1.5"/>
+            <circle cx="104" cy="48" r="1.2"/><circle cx="68" cy="60" r="1.4"/><circle cx="86" cy="66" r="1.2"/>
+            <circle cx="100" cy="74" r="1.6"/><circle cx="64" cy="84" r="1.2"/><circle cx="80" cy="90" r="1.5"/>
+            <circle cx="108" cy="88" r="1.2"/>
+            <circle cx="62" cy="100" r="1.6"/><circle cx="76" cy="110" r="1.2"/><circle cx="92" cy="102" r="1.5"/>
+            <circle cx="104" cy="114" r="1.2"/><circle cx="68" cy="126" r="1.4"/><circle cx="86" cy="132" r="1.2"/>
+            <circle cx="100" cy="140" r="1.6"/><circle cx="64" cy="150" r="1.2"/><circle cx="80" cy="156" r="1.5"/>
+            <circle cx="108" cy="154" r="1.2"/>
+          </g>
+        </g>
+        <path class="telaio" d="M56 30h56v66H56zM84 30v66M56 63h56"/>
+        <rect class="davanzale" x="50" y="95" width="68" height="6" rx="2"/>
+        <path class="tenda" d="M38 24h18v74q-9 6-18 0z"/>
+        <path class="tenda" d="M112 24h18v74q-9 6-18 0z"/>
+
+        <!-- Camino -->
+        <rect class="camino" x="288" y="94" width="80" height="62"/>
+        <rect fill="url(#mattoni)" x="288" y="94" width="80" height="62"/>
+        <path class="bocca" d="M308 156V132a20 16 0 0 1 40 0v24z"/>
+        <g class="fuoco">
+          <path class="fiamma-fuori" d="M316 152q-4-12 6-22q-1 8 5 10q0-12 9-18q-3 10 4 16q6 6 2 14z"/>
+          <path class="fiamma-dentro" d="M322 152q-2-8 5-13q0 6 5 7q1-7 6-10q-1 7 2 10q2 4-1 6z"/>
+        </g>
+        <rect class="ciocco" x="314" y="150" width="28" height="5" rx="2.5"/>
+        <rect class="mensola" x="280" y="86" width="96" height="9" rx="2"/>
+        <rect class="focolare" x="282" y="156" width="92" height="7" rx="2"/>
+
+        <!-- Calza appesa al camino -->
+        <g id="s-calza" class="oggetto">
+          <path class="gancio" d="M298 95v5"/>
+          <path class="tinta" d="M290 100h16v20q0 4 4 6l8 3q6 3 3 9q-3 5-10 2l-17-7q-5-2-5-8z"/>
+          <rect class="bordo-bianco" x="288" y="98" width="20" height="7" rx="2"/>
+        </g>
+
+        <!-- Tappeto -->
+        <ellipse class="tappeto" cx="196" cy="192" rx="84" ry="16"/>
+        <ellipse class="tappeto-dentro" cx="196" cy="192" rx="66" ry="11"/>
+        <path class="rombi" d="M150 192l4-3 4 3-4 3zM192 186l4-3 4 3-4 3zM192 198l4-3 4 3-4 3zM234 192l4-3 4 3-4 3z"/>
+
+        <!-- Albero -->
+        <g id="s-albero" class="oggetto visibile">
+          <rect class="tronco" x="190" y="150" width="12" height="16"/>
+          <path class="tinta chioma" d="M196 86L136 156Q196 166 256 156Z"/>
+          <path class="tinta chioma" d="M196 56L150 118Q196 127 242 118Z"/>
+          <path class="tinta chioma" d="M196 30L164 80Q196 88 228 80Z"/>
+          <rect class="vaso-bordo" x="178" y="163" width="36" height="7" rx="2"/>
+          <path class="vaso" d="M181 170h30l-4 18h-22z"/>
+        </g>
+
+        <!-- Festoni -->
+        <g id="s-festoni" class="oggetto sull-albero">
+          <path class="festone" d="M172 74Q196 86 220 72"/>
+          <path class="festone" d="M156 114Q196 130 236 112"/>
+          <path class="festone" d="M142 150Q196 166 250 148"/>
+          <path class="festone-luccichio" d="M172 74Q196 86 220 72M156 114Q196 130 236 112M142 150Q196 166 250 148"/>
+        </g>
+
+        <!-- Palline -->
+        <g id="s-palline" class="oggetto sull-albero">
+          <circle class="tinta pallina" cx="186" cy="52" r="5"/>
+          <circle class="tinta pallina" cx="207" cy="56" r="5"/>
+          <circle class="tinta pallina" cx="178" cy="88" r="5"/>
+          <circle class="tinta pallina" cx="198" cy="92" r="5"/>
+          <circle class="tinta pallina" cx="216" cy="86" r="5"/>
+          <circle class="tinta pallina" cx="168" cy="124" r="5"/>
+          <circle class="tinta pallina" cx="192" cy="128" r="5"/>
+          <circle class="tinta pallina" cx="216" cy="126" r="5"/>
+          <path class="riflesso" d="M184 50.5h1M205 54.5h1M176 86.5h1M196 90.5h1M214 84.5h1M166 122.5h1M190 126.5h1M214 124.5h1"/>
+        </g>
+
+        <!-- Luci -->
+        <g id="s-luci" class="oggetto sull-albero">
+          <path class="filo" d="M176 62Q196 72 216 60"/>
+          <path class="filo" d="M162 100Q196 114 230 98"/>
+          <path class="filo" d="M148 138Q196 154 244 136"/>
+          <g class="lampadina l1"><circle class="tinta alone" cx="180.8" cy="67.3" r="5.5"/><rect class="attacco" x="179.2" y="63.6" width="3.2" height="2.6"/><ellipse class="tinta" cx="180.8" cy="68.3" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l2"><circle class="tinta alone" cx="190.8" cy="69.6" r="5.5"/><rect class="attacco" x="189.2" y="65.9" width="3.2" height="2.6"/><ellipse class="tinta" cx="190.8" cy="70.6" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l3"><circle class="tinta alone" cx="201.2" cy="69.1" r="5.5"/><rect class="attacco" x="199.6" y="65.4" width="3.2" height="2.6"/><ellipse class="tinta" cx="201.2" cy="70.1" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l4"><circle class="tinta alone" cx="211.2" cy="65.8" r="5.5"/><rect class="attacco" x="209.6" y="62.1" width="3.2" height="2.6"/><ellipse class="tinta" cx="211.2" cy="66.8" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l1"><circle class="tinta alone" cx="167.4" cy="105.2" r="5.5"/><rect class="attacco" x="165.8" y="101.5" width="3.2" height="2.6"/><ellipse class="tinta" cx="167.4" cy="106.2" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l2"><circle class="tinta alone" cx="181.7" cy="108.8" r="5.5"/><rect class="attacco" x="180.1" y="105.1" width="3.2" height="2.6"/><ellipse class="tinta" cx="181.7" cy="109.8" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l3"><circle class="tinta alone" cx="196" cy="109.7" r="5.5"/><rect class="attacco" x="194.4" y="106" width="3.2" height="2.6"/><ellipse class="tinta" cx="196" cy="110.7" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l4"><circle class="tinta alone" cx="210.3" cy="108" r="5.5"/><rect class="attacco" x="208.7" y="104.3" width="3.2" height="2.6"/><ellipse class="tinta" cx="210.3" cy="109" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l1"><circle class="tinta alone" cx="224.6" cy="103.6" r="5.5"/><rect class="attacco" x="223" y="99.9" width="3.2" height="2.6"/><ellipse class="tinta" cx="224.6" cy="104.6" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l2"><circle class="tinta alone" cx="154.7" cy="143.3" r="5.5"/><rect class="attacco" x="153.1" y="139.6" width="3.2" height="2.6"/><ellipse class="tinta" cx="154.7" cy="144.3" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l3"><circle class="tinta alone" cx="172" cy="147.1" r="5.5"/><rect class="attacco" x="170.4" y="143.4" width="3.2" height="2.6"/><ellipse class="tinta" cx="172" cy="148.1" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l4"><circle class="tinta alone" cx="189.3" cy="148.7" r="5.5"/><rect class="attacco" x="187.7" y="145" width="3.2" height="2.6"/><ellipse class="tinta" cx="189.3" cy="149.7" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l1"><circle class="tinta alone" cx="206.6" cy="148.1" r="5.5"/><rect class="attacco" x="205" y="144.4" width="3.2" height="2.6"/><ellipse class="tinta" cx="206.6" cy="149.1" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l2"><circle class="tinta alone" cx="223.8" cy="145.3" r="5.5"/><rect class="attacco" x="222.2" y="141.6" width="3.2" height="2.6"/><ellipse class="tinta" cx="223.8" cy="146.3" rx="2.6" ry="3.4"/></g>
+          <g class="lampadina l3"><circle class="tinta alone" cx="239.2" cy="140.9" r="5.5"/><rect class="attacco" x="237.6" y="137.2" width="3.2" height="2.6"/><ellipse class="tinta" cx="239.2" cy="141.9" rx="2.6" ry="3.4"/></g>
+        </g>
+
+        <!-- Regali sotto l'albero -->
+        <g id="s-regali" class="oggetto">
+          <g class="regalo r1">
+            <rect class="tinta" x="142" y="167" width="30" height="24" rx="2"/>
+            <rect class="tinta" x="140" y="163" width="34" height="7" rx="2"/>
+            <rect class="ombra-coperchio" x="140" y="163" width="34" height="7" rx="2"/>
+            <rect class="nastro" x="154" y="163" width="6" height="28"/>
+            <path class="fiocco" d="M157 163q-9-9-10-1q1 3 10 1q9 2 10-1q-1-8-10 1z"/>
+          </g>
+          <g class="regalo r2">
+            <rect class="tinta" x="216" y="173" width="24" height="18" rx="2"/>
+            <rect class="tinta" x="214" y="169" width="28" height="6" rx="2"/>
+            <rect class="ombra-coperchio" x="214" y="169" width="28" height="6" rx="2"/>
+            <rect class="nastro" x="225" y="169" width="6" height="22"/>
+            <path class="fiocco" d="M228 169q-8-8-9-1q1 3 9 1q8 2 9-1q-1-7-9 1z"/>
+          </g>
+          <g class="regalo r3">
+            <rect class="tinta" x="176" y="183" width="24" height="18" rx="2"/>
+            <rect class="tinta" x="174" y="179" width="28" height="6" rx="2"/>
+            <rect class="ombra-coperchio" x="174" y="179" width="28" height="6" rx="2"/>
+            <rect class="nastro" x="185" y="179" width="6" height="22"/>
+            <path class="fiocco" d="M188 179q-8-8-9-1q1 3 9 1q8 2 9-1q-1-7-9 1z"/>
+          </g>
+        </g>
+
+        <!-- Elfi -->
+        <g id="s-elfi" class="oggetto">
+          <g transform="translate(92 216)">
+            <g class="elfo">
+              <rect class="gamba" x="-6" y="-15" width="4.5" height="14"/>
+              <rect class="gamba" x="1.5" y="-15" width="4.5" height="14"/>
+              <path class="righe-gamba" d="M-6-11h4.5M1.5-11h4.5M-6-7h4.5M1.5-7h4.5M-6-3h4.5M1.5-3h4.5"/>
+              <ellipse class="scarpa" cx="-5" cy="-1" rx="4.5" ry="2.2"/>
+              <ellipse class="scarpa" cx="5" cy="-1" rx="4.5" ry="2.2"/>
+              <rect class="tinta braccio" x="-13.5" y="-31" width="5" height="14" rx="2.5"/>
+              <rect class="tinta braccio" x="8.5" y="-31" width="5" height="14" rx="2.5"/>
+              <circle class="pelle" cx="-11" cy="-16" r="2.6"/>
+              <circle class="pelle" cx="11" cy="-16" r="2.6"/>
+              <path class="tinta tunica" d="M-8-33h16l4 19-4-2-4 3-4-3-4 3-4-3-4 2z"/>
+              <rect class="cintura" x="-9.6" y="-23" width="19.2" height="3"/>
+              <rect class="fibbia" x="-2" y="-23.5" width="4" height="4"/>
+              <path class="pelle" d="M-6.5-41l-5-4 4.2 0z"/>
+              <path class="pelle" d="M6.5-41l5-4-4.2 0z"/>
+              <circle class="pelle" cx="0" cy="-40" r="7"/>
+              <circle class="occhio" cx="-2.5" cy="-41" r="0.9"/>
+              <circle class="occhio" cx="2.5" cy="-41" r="0.9"/>
+              <path class="sorriso" d="M-2.6-37.4q2.6 2.2 5.2 0"/>
+              <path class="tinta cappello" d="M-7.6-45Q0-66 13-57Q6-53 7.6-45z"/>
+              <rect class="bordo-bianco" x="-8.6" y="-47" width="17.2" height="3.6" rx="1.8"/>
+              <circle class="pompon" cx="13" cy="-57" r="2.7"/>
+            </g>
+          </g>
+          <g transform="translate(120 220) scale(-1 1)">
+            <g class="elfo">
+              <rect class="gamba" x="-6" y="-15" width="4.5" height="14"/>
+              <rect class="gamba" x="1.5" y="-15" width="4.5" height="14"/>
+              <path class="righe-gamba" d="M-6-11h4.5M1.5-11h4.5M-6-7h4.5M1.5-7h4.5M-6-3h4.5M1.5-3h4.5"/>
+              <ellipse class="scarpa" cx="-5" cy="-1" rx="4.5" ry="2.2"/>
+              <ellipse class="scarpa" cx="5" cy="-1" rx="4.5" ry="2.2"/>
+              <rect class="tinta braccio" x="-13.5" y="-31" width="5" height="14" rx="2.5"/>
+              <rect class="tinta braccio" x="8.5" y="-31" width="5" height="14" rx="2.5"/>
+              <circle class="pelle" cx="-11" cy="-16" r="2.6"/>
+              <circle class="pelle" cx="11" cy="-16" r="2.6"/>
+              <path class="tinta tunica" d="M-8-33h16l4 19-4-2-4 3-4-3-4 3-4-3-4 2z"/>
+              <rect class="cintura" x="-9.6" y="-23" width="19.2" height="3"/>
+              <rect class="fibbia" x="-2" y="-23.5" width="4" height="4"/>
+              <path class="pelle" d="M-6.5-41l-5-4 4.2 0z"/>
+              <path class="pelle" d="M6.5-41l5-4-4.2 0z"/>
+              <circle class="pelle" cx="0" cy="-40" r="7"/>
+              <circle class="occhio" cx="-2.5" cy="-41" r="0.9"/>
+              <circle class="occhio" cx="2.5" cy="-41" r="0.9"/>
+              <path class="sorriso" d="M-2.6-37.4q2.6 2.2 5.2 0"/>
+              <path class="tinta cappello" d="M-7.6-45Q0-66 13-57Q6-53 7.6-45z"/>
+              <rect class="bordo-bianco" x="-8.6" y="-47" width="17.2" height="3.6" rx="1.8"/>
+              <circle class="pompon" cx="13" cy="-57" r="2.7"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Slitta -->
+        <g id="s-slitta" class="oggetto">
+          <path class="pattino" d="M276 236h70q12 0 12-12M290 236v-9M334 236v-9"/>
+          <path class="tinta" d="M276 226v-20q0-4 4-4h14q4 10 14 12h26q10 0 14-12q8-4 8 4q-2 16-16 20z"/>
+          <path class="rifinitura" d="M278 222h66"/>
+        </g>
+
+        <!-- Stelline di DIVERTENTE -->
+        <g id="s-festa" aria-hidden="true">
+          <path class="stellina" d="M150 45L151.9 49.5L156.7 49.8L153 53L154.1 57.7L150 55.1L145.9 57.7L147 53L143.3 49.8L148.1 49.5Z"/>
+          <path class="stellina" d="M246 38L247.6 41.8L251.7 42.1L248.6 44.8L249.5 48.9L246 46.7L242.5 48.9L243.4 44.8L240.3 42.1L244.4 41.8Z"/>
+          <path class="stellina" d="M128 98L129.6 101.8L133.7 102.1L130.6 104.8L131.5 108.9L128 106.7L124.5 108.9L125.4 104.8L122.3 102.1L126.4 101.8Z"/>
+          <path class="stellina" d="M266 89L267.9 93.5L272.7 93.8L269 97L270.1 101.7L266 99.2L261.9 101.7L263 97L259.3 93.8L264.1 93.5Z"/>
+          <path class="stellina" d="M170 17L171.3 20.2L174.8 20.5L172.1 22.7L172.9 26L170 24.2L167.1 26L167.9 22.7L165.2 20.5L168.7 20.2Z"/>
+          <path class="stellina" d="M226 14L227.6 17.8L231.7 18.1L228.6 20.8L229.5 24.9L226 22.7L222.5 24.9L223.4 20.8L220.3 18.1L224.4 17.8Z"/>
+          <path class="stellina" d="M120 145L121.3 148.2L124.8 148.5L122.1 150.7L122.9 154L120 152.2L117.1 154L117.9 150.7L115.2 148.5L118.7 148.2Z"/>
+          <path class="stellina" d="M276 140L277.6 143.8L281.7 144.1L278.6 146.8L279.5 150.9L276 148.7L272.5 150.9L273.4 146.8L270.3 144.1L274.4 143.8Z"/>
+        </g>
+      </svg>
+      <figcaption>DIVERTIAMOCI A DECORARE L'ALBERO</figcaption>
+    </figure>
+
+    <section class="griglia" id="griglia" aria-label="I simboli"></section>
+  </div>
+
+  <p class="aiuto">Tocca <b>IO</b> o <b>TU</b>, poi <b>METTERE</b> o <b>TOGLIERE</b>, poi una cosa; poi un colore per cambiarla. <b>PARLA</b> legge la frase (la voce dipende dal dispositivo).</p>
+
+  <div class="fondo">
+    <button type="button" class="ricomincia" id="ricomincia">Ricomincia con l'albero spoglio</button>
+    <p class="installa">Su iPad e iPhone: Condividi → «Aggiungi alla schermata Home». Così si apre come un'app e funziona anche senza rete.</p>
+    <p class="crediti">Pittogrammi: Sergio Palao. Origine: ARASAAC (<a href="https://arasaac.org" rel="noopener noreferrer" target="_blank">https://arasaac.org</a>). Licenza: CC (BY-NC-SA). Proprietà: Governo di Aragona (Spagna).</p>
+  </div>
+</main>
+</body>
+</html>

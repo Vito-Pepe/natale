@@ -1,0 +1,7 @@
+.git
+.env
+update.log
+README.md
+CLAUDE.md
+update.sh
+docker-compose.yml
